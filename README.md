@@ -1,42 +1,38 @@
-﻿# Usman Khan - Starfolio portfolio
+# Usman Khan, portfolio
 
-A recruiter-focused portfolio built from the official MIT-licensed Starfolio foundation: Astro, Tailwind CSS, Outfit / Geist Mono, shadcn buttons and badges, and the achievement timeline. Pages render as static HTML; React components render during the build and do not hydrate in the browser.
+A baggage carousel with one suitcase for every place I have lived. Each one opens into a miniature world. After that come the hackathons, the jobs, and a desk whose monitor plays my projects.
 
-## Development and verification
+Astro renders the whole page as static HTML. One script, `src/scripts/world.ts`, adds the 3D with plain three.js. Without WebGL 2, without JavaScript, or with reduced motion turned on, the same page shows still images.
 
-Requires Node 22.12+ and pnpm 10.18.2.
+## Run it
+
+Needs Node 22.12+ and pnpm.
 
 ```sh
-pnpm install --frozen-lockfile
+pnpm install
 pnpm dev
 pnpm typecheck
-pnpm lint
-pnpm format:check
-pnpm build
-pnpm test
-node scripts/check-links.mjs
-pnpm preview --host 0.0.0.0 --port 4322
+pnpm build && pnpm test
+node scripts/check-links.mjs   # external links, after a build
 ```
 
-`lint` runs Astro/TypeScript diagnostics. Formatting is checked separately with Prettier. Tests require a fresh build and cover static routes, media and local links, original asset hashes, Unicode copy, and video playback decisions.
+## Change the words
 
-## Content and assets
+Everything on the page lives in `src/data/site.ts`: places, hackathons, jobs, projects, the smaller projects and the toolkit. Project order there is the order on the monitor.
 
-- `src/data/resume.ts`: experience, skills, projects, hackathons.
-- `src/data/project-media.ts`: supplied media manifest.
-- `src/components/HomePage.tsx`: server-rendered homepage.
-- Projects link directly to their live apps and source code; there are no separate project pages.
-- `src/scripts/motion.js`: visible-only playback, reduced motion, hidden-tab pause, and native controls when autoplay is blocked.
-- `public/portfolio-media`: 14 silent illustrated loops and posters; two actual public screenshots.
-- `public/photos`: optimized photo derivatives. All 25 original public assets retain their names and bytes.
-- `scripts/generate_portfolio_media.py`: supplied generator with optional photo integration.
+## Change the 3D
 
-No CV, phone number, street address, or private finance records are published. Animations are illustrative; Moneo records are fictional. Hackathon ranks need owner confirmation before publication. Nox alpha and project limitations are explicit.
+The models are Python, built and lit in Blender 5.2 and baked into one texture per scene, so the browser does no lighting.
 
-## Review status
+```sh
+blender -b -P blender/cases.py -- jazan out preview   # quick render to look at
+blender -b -P blender/cases.py -- jazan out bake      # mughalsarai, tripoli, delhi, jazan, saarbruecken, empty, blank
+blender -b -P blender/room.py -- out bake             # the desk
+node scripts/pack-world.mjs out                       # compress into public/world
+```
 
-Work is isolated on `feat/starfolio-redesign`. No merge, push, or deployment was performed. See `docs/REDESIGN_REVIEW.md` for verification, provenance, screenshots, and remaining publication checks.
+Nodes named `pop_*` grow out of the case when it opens. Nodes named `anim_*` are moved by `wander()` in `world.ts`. The desk has a second texture holding only the monitor's light, which the site tints with the average colour of whatever is playing.
 
-## Attribution
+## Footage
 
-Starfolio: https://github.com/webrating/starfolio, master commit `6d49318fee1fa9d5d48eba85f57e71c092983350`. Its MIT license is retained in `LICENSE.starfolio`. The original Portfolio history and assets are preserved. Starfolio components were adapted for flagship showcases and static rendering. The Cloudflare adapter and sample blog were omitted because this repository uses static hosting and has no real posts.
+`public/media` holds silent 720p cuts of the real product films from the Moneo, CT3 Code, Alongra, Baremetal Inference and Fieldnote repositories. The LeanInference screen is drawn live from its published results.

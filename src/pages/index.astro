@@ -1,6 +1,326 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import HomePage from "../components/HomePage";
+import {
+  person,
+  places,
+  hackathons,
+  jobs,
+  projects,
+  more,
+  toolkit,
+} from "../data/site";
+const years = [
+  [0, "2024"],
+  [3, "2025"],
+  [15, "2026"],
+] as const;
+const SPAN = 27;
 ---
 
-<Layout><HomePage /></Layout>
+<Layout>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a class="brand" href="#top">Usman Khan</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" data-shot="hero">
+      <div class="hero-copy">
+        <h1>Usman Khan</h1>
+        <div class="hero-side">
+          <p>
+            I build AI products. Born in an Indian railway town, then Tripoli,
+            Delhi, ten years in Jazan, and now Saarbrücken.
+          </p>
+          <div class="row">
+            <a class="btn" href="#projects">See the projects</a>
+            <a class="btn quiet" href="#contact">Say hello</a>
+          </div>
+        </div>
+      </div>
+      <img
+        class="still"
+        src="/world/still-hero.webp"
+        alt=""
+        width="1600"
+        height="900"
+      />
+    </section>
+
+    {
+      places.map((p) => (
+        <section
+          class:list={["stop", `stop-${p.id}`]}
+          id={p.id}
+          data-shot={p.id}
+        >
+          <div class="tag">
+            <span
+              class="hello"
+              lang={p.lang}
+              dir={p.lang === "ar" ? "rtl" : "ltr"}
+            >
+              {p.hello}
+            </span>
+            <h2>{p.name}</h2>
+            <p class="where">{p.where}</p>
+            <p>{p.text}</p>
+          </div>
+          <img
+            class="still"
+            src={`/world/still-${p.id}.webp`}
+            alt={`A miniature of ${p.name}, ${p.where.split(",")[0]}, inside an open suitcase`}
+            width="1200"
+            height="900"
+            loading="lazy"
+          />
+        </section>
+      ))
+    }
+
+    <section class="sheet podium" id="hackathons">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Five hackathons, five podiums</h2>
+          <p>
+            The first one was in my first semester. Then came four more in seven
+            months, each with a small team and one weekend to make it work.
+          </p>
+        </div>
+        <ol class="prints">
+          {
+            hackathons.map((h) => (
+              <li>
+                <figure>
+                  <img
+                    src={h.photo}
+                    alt={h.alt}
+                    width={h.size[0]}
+                    height={h.size[1]}
+                    loading="lazy"
+                  />
+                </figure>
+                <div>
+                  <p class="place">{h.place}</p>
+                  <h3>
+                    <a href={h.repo}>{h.project}</a>
+                  </h3>
+                  <p class="event">
+                    {h.event}
+                    <br />
+                    {h.date}
+                  </p>
+                  <p>{h.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="sheet work" id="work">
+      <div class="wrap">
+        <div class="intro">
+          <h2>Then the first job, at 19</h2>
+          <p>
+            That was my second semester. I have worked next to my degree ever
+            since, always close to the founders and usually on the first
+            version.
+          </p>
+        </div>
+
+        <div
+          class="chart"
+          role="img"
+          aria-label="Timeline from October 2024 to December 2026. Computer Science degree throughout. LeadLane July to August 2025, PersonalClientCare September 2025 to June 2026, MonkeyMind October 2025 to June 2026, Cyvalent from July 2026."
+        >
+          <div class="years">
+            {
+              years.map(([m, y]) => (
+                <span style={`left:${(m / SPAN) * 100}%`}>{y}</span>
+              ))
+            }
+          </div>
+          <div class="lane">
+            <b style="left:0;width:100%;--c:#2f5d50"
+              >B.Sc. Computer Science, Saarland University</b
+            >
+          </div>
+          {
+            [...jobs].reverse().map((j) => (
+              <div class="lane">
+                <b
+                  class:list={{ small: j.to - j.from < 5 }}
+                  style={`left:${(j.from / SPAN) * 100}%;width:${((j.to - j.from) / SPAN) * 100}%;--c:${j.color}`}
+                >
+                  <span>{j.company}</span>
+                </b>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="jobs">
+          {
+            jobs.map((j) => (
+              <article style={`--c:${j.color}`}>
+                <header>
+                  <h3>{j.company}</h3>
+                  <p>{j.role}</p>
+                  <p class="soft">
+                    {j.kind}
+                    <br />
+                    {j.dates}
+                  </p>
+                </header>
+                <div>
+                  <p class="soft">{j.what}</p>
+                  <p class="lead">{j.lead}</p>
+                  <ul>
+                    {j.points.map((t) => (
+                      <li>{t}</li>
+                    ))}
+                  </ul>
+                  <p class="soft">{j.stack}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="desk" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="desk-title">What I build after hours</h2>
+      {
+        projects.map((p, i) => (
+          <article class="project" id={p.id} data-shot={`desk${i}`}>
+            <div class="note">
+              <h3>{p.name}</h3>
+              <p class="lead">{p.line}</p>
+              <p>{p.text}</p>
+              <p class="soft">{p.facts}</p>
+              <div class="row">
+                {p.links.map(([label, href], k) => (
+                  <a
+                    class:list={["btn", { quiet: k > 0 }]}
+                    href={href}
+                    aria-label={`${p.name}: ${label}`}
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </div>
+            <img
+              class="still"
+              src={p.poster}
+              alt={`${p.name} on screen`}
+              width="1280"
+              height="720"
+              loading="lazy"
+            />
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="sheet more" id="more">
+      <div class="wrap">
+        <h2>Also in the drawer</h2>
+        <ul>
+          {
+            more.map(([name, text, href]) => (
+              <li>
+                <a href={href}>
+                  <strong>{name}</strong>
+                  <span>{text}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p>
+          Everything else is on <a href={person.github}>GitHub</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="sheet about" id="about">
+      <div class="wrap">
+        <img
+          src="/photos/usman-portrait.webp"
+          alt="Usman smiling up at the camera, standing in a stream"
+          width="720"
+          height="920"
+          loading="lazy"
+        />
+        <div>
+          <h2>Hi, that’s me in a river</h2>
+          <p class="lead">
+            I study Computer Science at Saarland University and work as a
+            software and AI engineer at Cyvalent.
+          </p>
+          <p>
+            I enjoy turning ideas into useful software, learning by building and
+            solving hard problems with a team. I’m also one of nine students in
+            the regional cohort of the Triathlon Excellence Program for
+            entrepreneurship and leadership.
+          </p>
+          <dl>
+            {
+              toolkit.map(([k, v]) => (
+                <div>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="end" id="contact" data-shot="empty">
+      <div class="end-copy">
+        <h2>There’s room for one more</h2>
+        <p>
+          Four moves so far. This suitcase is still empty, because I don’t know
+          yet what comes next. Say hello if you do.
+        </p>
+        <div class="row">
+          <a class="btn" href={`mailto:${person.email}`}>{person.email}</a>
+          <a class="btn quiet" href={person.github}>GitHub</a>
+          <a class="btn quiet" href={person.linkedin}>LinkedIn</a>
+        </div>
+      </div>
+      <img
+        class="still"
+        src="/world/still-empty.webp"
+        alt="An empty open suitcase with a paper plane hovering over it"
+        width="1200"
+        height="900"
+        loading="lazy"
+      />
+    </section>
+  </main>
+
+  <script>
+    if (document.documentElement.classList.contains("world")) {
+      import("../scripts/world")
+        .then(({ start }) => start())
+        .catch((error) => {
+          console.error(error);
+          document.documentElement.classList.remove("world");
+        });
+    }
+  </script>
+</Layout>

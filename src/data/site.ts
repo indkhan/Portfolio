@@ -130,7 +130,7 @@ export const jobs = [
   {
     company: "MonkeyMind",
     role: "Co-founder & CTO",
-    kind: "Part-time venture",
+    kind: "My own startup",
     dates: "Oct 2025 to Jun 2026",
     from: 12,
     to: 21,

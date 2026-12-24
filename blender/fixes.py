@@ -176,40 +176,81 @@ def personalclientcare(build):
 
 
 def cyvalent(build):
-    b = Group("back", (0, 0.2, 0))
-    tab = [(-1.4, 0.0), (1.4, 0.0), (1.4, 1.86), (1.3, 1.96), (0.0, 1.96), (-0.14, 2.2), (-0.24, 2.26), (-1.24, 2.26), (-1.4, 2.12)]
-    b.prism(tab, 0.09, (0, 0.24, 0.02), "#17707b", 0.03)
-    f = Group("front", (0, -0.2, 0.02))
-    f.prism([(x, z + 0.84) for x, z in rrect(2.86, 1.64, 0.16)], 0.1, (0, -0.2, 0.02), TEAL, 0.035)
-    slab(f, 0.95, 0.3, 0.06, 0.03, -0.72, -0.29, 1.28, CREAM, bev=0.008)
-    f.box((0.62, 0.02, 0.06), (-0.72, -0.325, 1.28), "#8fb9bb", 0.008, base=False)
-    base = Group("spine", (0, 0, 0))
-    base.box((2.8, 0.42, 0.07), (0, 0.0, 0.0), "#17707b", 0.03)
-    for i, (x, y, z, tint) in enumerate(((-0.12, 0.12, 0.38, "#f6e6c8"), (0.1, 0.03, 0.24, CREAM), (-0.02, -0.06, 0.1, "#ffffff"))):
-        g = Group(f"sheet{i}", (x, y, 1))
-        slab(g, 2.3, 2.1, 0.06, 0.03, x, y, z + 1.1, tint, bev=0.006)
-        top = z + 2.15
-        g.box((0.16, 0.02, 0.16), (x - 0.86, y - 0.035, top - 0.2), (CORAL, YELLOW, TEAL)[i], 0.01, base=False)
-        g.box((1.2, 0.02, 0.065), (x - 0.08, y - 0.035, top - 0.2), "#c3b79f", 0.008, base=False)
-        for j in range(1, 4):
-            g.box((0.16, 0.02, 0.16), (x - 0.86, y - 0.035, top - 0.2 - 0.32 * j), "#dcd0b8", 0.01, base=False)
-            g.box((1.45 - 0.2 * j, 0.02, 0.065), (x + 0.02 - 0.1 * j, y - 0.035, top - 0.2 - 0.32 * j), "#d5cab3", 0.008, base=False)
-    c = Group("check", (0.82, -0.32, 0.72))
-    c.cyl(0.52, 0.15, (0.82, -0.32, 0.72), YELLOW, seg=56, bev=0.05, rot=(math.pi / 2, 0, 0))
-    c.prism(tick(0.3), 0.07, (0.82, -0.46, 0.68), INK, 0.015)
+    SL = math.atan2(0.53, 1.3)
+    RED, GREEN = "#ff4a3d", "#35d07f"
+
+    def on(x, v, h=0.0):
+        """Point on the sloped desktop: v runs up the slope, h off it."""
+        return (x, -0.95 + v * math.cos(SL) - h * math.sin(SL), 0.462 + v * math.sin(SL) + h * math.cos(SL))
+
+    c = Group("console", (0, 0, 0))
+    c.prism([(-0.95, 0), (0.7, 0), (0.7, 0.95), (0.35, 0.95), (-0.95, 0.42)], 2.9, (-1.45, 0, 0.04), TEAL, 0.03, (0, 0, math.pi / 2))
+    c.box((2.7, 1.45, 0.08), (0, -0.12, 0), "#125b64", 0.02)
+    slab(c, 2.9, 1.7, 0.2, 0.3, 0, 0.7, 1.72, TEAL, bev=0.05, seg=10)
+    slab(c, 2.62, 1.38, 0.12, 0.03, 0, 0.41, 1.76, INK, bev=0.01, seg=10)
+    for side in (-1, 1):
+        for i, (w, col) in enumerate(((0.36, "#59c3c0"), (0.26, "#8b96b5"), (0.32, "#8b96b5"), (0.2, "#59c3c0"))):
+            c.box((w, 0.03, 0.085), (side * 1.2 - side * w / 2, 0.375, 2.18 - 0.24 * i), col, 0.012, base=False)
+    for i in range(3):
+        for j in range(2):
+            c.box((0.19, 0.19, 0.08), on(-1.16 + 0.25 * i, 0.32 + 0.27 * j), CORAL if (i, j) == (2, 0) else CREAM, 0.03, (SL, 0, 0))
+    for i in range(5):
+        c.cyl(0.15, 0.05, on(-1.0 + 0.5 * i, 1.08), "#125b64", seg=32, rot=(SL, 0, 0))
+        for tag, col in (("red", RED), ("green", GREEN)):
+            g = Group(f"{tag}{i}", on(-1.0 + 0.5 * i, 1.08, 0.04))
+            g.ball(0.115, g.origin, col, (1, 1, 0.85), 24, (SL, 0, 0), emit=0.45)
+    d = Group("doc", on(0.12, 0.44))
+    d.box((0.82, 0.74, 0.03), on(0.12, 0.44, 0.0), "#ffffff", 0.01, (SL, 0, 0))
+    for i, w in enumerate((0.56, 0.42, 0.5)):
+        d.box((w, 0.05, 0.012), on(-0.2 + w / 2, 0.67 - 0.13 * i, 0.03), "#c3b79f", 0.004, (SL, 0, 0))
+    m = Group("mark", on(0.3, 0.27, 0.035))
+    m.cyl(0.19, 0.018, m.origin, GREEN, seg=36, bev=0.004, rot=(SL, 0, 0))
+    m.prism(tick(0.105), 0.014, on(0.3, 0.255, 0.053), "#ffffff", 0.002, (SL - math.pi / 2, 0, 0))
+    REST, OVER = Vector(on(1.02, 0.42)), Vector(on(0.3, 0.27, 0.04))
+    p = Group("stamp", REST)
+    p.box((0.46, 0.38, 0.13), REST, INK, 0.035, (SL, 0, 0))
+    p.lathe([(0.15, 0.12), (0.07, 0.2), (0.065, 0.34), (0.12, 0.4), (0.18, 0.5), (0.17, 0.62), (0.09, 0.7), (0, 0.72)], REST, YELLOW, 32, (SL, 0, 0))
+    # shield, breaking out over the top of the screen
+    half = [(0, 0.92), (0.16, 0.85), (0.34, 0.79), (0.54, 0.76), (0.7, 0.75), (0.75, 0.7), (0.75, 0.2), (0.72, -0.06), (0.64, -0.3), (0.5, -0.54), (0.3, -0.76), (0.1, -0.91), (0, -0.96)]
+    shape = half + [(-x, z) for x, z in half[-2:0:-1]]
+    for _ in range(2):  # round it off
+        shape = [(p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f) for p, q in zip(shape, shape[1:] + shape[:1]) for f in (0.25, 0.75)]
+    shape = [p for i, p in enumerate(shape) if math.dist(p, shape[i - 1]) > 0.045]
+    h = Group("shield", (0, 0.3, 1.2))
+    h.prism([(x, z + 1.96) for x, z in shape], 0.2, (0, 0.36, 0), YELLOW, 0.03)
+    h.prism([(x * 0.8, z * 0.8 + 1.96) for x, z in shape], 0.04, (0, 0.18, 0), "#2fa3a6", 0.015)
+    k = Group("check", (0, 0.12, 1.95))
+    k.prism(tick(0.38), 0.08, (0, 0.15, 1.9), "#ffffff", 0.02)
     o = build()
-    hold("lean", list(o.values()), -7, 13, (0, 0.2, 0.02))
-    o["check"].parent = o["front"]
-    o["check"].matrix_parent_inverse = Matrix.Translation(-Vector(o["front"]["home"]))
+    hold("turn", list(o.values()), 0, 13, (0, 0.15, 0))
+    o["check"].parent = o["shield"]
+    o["check"].matrix_parent_inverse = Matrix.Translation(-Vector(o["shield"]["home"]))
+    up = Vector((0, -math.sin(SL), math.cos(SL)))
 
     def pose(t):
-        u = undone(t, out=0.15, back=1.2, dur=0.4, over=1.3)
-        put(o["front"], rot=(20 * u, 0, 0))
-        for i in range(3):
-            k = undone(t, out=0.2 + 0.05 * (2 - i), back=0.82 + 0.1 * i, dur=0.36, over=0.7)
-            put(o[f"sheet{i}"], (0.16 * (i - 1) * k, 0, 0.5 * k), (0, (-9, 7, -3)[i] * k, 0))
-        s = 1 - undone(t, out=0.05, back=1.45, dur=0.36, over=2.6)
-        put(o["check"], (0, -0.1 * (1 - s), 0), (0, -60 * (1 - s), 0), s)
+        for i in range(5):
+            off, back = 0.12 + 0.05 * i, 0.72 + 0.1 * i
+            red = off <= t < back
+            flash = 0.86 + 0.14 * math.cos((t - off) * 34) if red else 1
+            pop = 1 + hop(t, back, 0.35, 0.2)
+            put(o[f"red{i}"], s=flash if red else 0)
+            put(o[f"green{i}"], s=0 if red else pop)
+        # the stamp comes over, waits, slams, goes home
+        if t < 1.0:
+            k = ease((t - 0.1) / 0.5); lift = 0.5 * k
+        elif t < 1.1:
+            k = 1; lift = 0.5 * (1 - ((t - 1.0) / 0.1) ** 2)
+        elif t < 1.18:
+            k = 1; lift = 0
+        else:
+            x = (t - 1.18) / 0.5
+            k = 1 - ease(x); lift = 0.34 * math.sin(math.pi * min(1, x))
+        put(o["stamp"], (OVER - REST) * k + up * lift)
+        put(o["mark"], s=0 if 0.3 <= t < 1.1 else 1 - ease((t - 0.12) / 0.16) if t < 0.3 else 1)
+        u = undone(t, out=0.12, back=1.3, dur=0.42, over=2.0)
+        put(o["shield"], (0, 0, -0.1 * u), (0, -13 * u, 0), 1 - 0.14 * u)
+        c = 1 - undone(t, out=0.05, back=1.42, dur=0.36, over=2.4)
+        put(o["check"], s=c)
     return pose
 
 
@@ -259,7 +300,7 @@ def monkeymind(build):
 
 
 SCENES = dict(leadlane=leadlane, personalclientcare=personalclientcare, cyvalent=cyvalent, monkeymind=monkeymind)
-VIEW = dict(leadlane=(0.98, 4.4), personalclientcare=(1.38, 4.15), cyvalent=(1.4, 4.1), monkeymind=(1.3, 5.7))
+VIEW = dict(leadlane=(0.98, 4.4), personalclientcare=(1.38, 4.15), cyvalent=(1.34, 4.1), monkeymind=(1.3, 5.7))
 
 if __name__ == "__main__":
     name, out, *at = sys.argv[sys.argv.index("--") + 1 :]

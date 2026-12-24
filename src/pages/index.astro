@@ -5,16 +5,11 @@ import {
   places,
   hackathons,
   jobs,
+  startup,
   projects,
   more,
   toolkit,
 } from "../data/site";
-const years = [
-  [0, "2024"],
-  [3, "2025"],
-  [15, "2026"],
-] as const;
-const SPAN = 27;
 ---
 
 <Layout>
@@ -129,71 +124,87 @@ const SPAN = 27;
     <section class="sheet work" id="work">
       <div class="wrap">
         <div class="intro">
-          <h2>Then the first job, at 19</h2>
-          <p>
-            That was my second semester. I have worked next to my degree ever
-            since, always close to the founders and usually on the first
-            version.
-          </p>
+          <h2>My first job was at 19</h2>
+          <div>
+            <p>
+              I was in my second semester. I have worked next to my degree ever
+              since, always close to the founders.
+            </p>
+            <p class="soft degree">
+              B.Sc. Computer Science, Saarland University, since October 2024
+            </p>
+          </div>
         </div>
 
-        <div
-          class="chart"
-          role="img"
-          aria-label="Timeline from October 2024 to December 2026. Computer Science degree throughout. LeadLane July to August 2025, PersonalClientCare September 2025 to June 2026, MonkeyMind October 2025 to June 2026, Cyvalent from July 2026."
-        >
-          <div class="years">
+        <div class="fixes">
+          <div class="jobs">
             {
-              years.map(([m, y]) => (
-                <span style={`left:${(m / SPAN) * 100}%`}>{y}</span>
+              jobs.map((j) => (
+                <article class="fix" style={`--c:${j.color}`}>
+                  <div class="act" data-clip={`/work/${j.clip}.mp4`}>
+                    <img
+                      src={`/work/${j.clip}.webp`}
+                      alt=""
+                      width="720"
+                      height="720"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div>
+                    <h3>{j.company}</h3>
+                    <p class="role">
+                      <b>{j.role}</b>
+                      <span class="soft">
+                        {j.kind}, {j.dates}
+                      </span>
+                    </p>
+                    <p class="lead">{j.result}</p>
+                    <p>{j.what}</p>
+                    <details>
+                      <summary>
+                        What I built<span class="sr"> at {j.company}</span>
+                      </summary>
+                      <ul>
+                        {j.points.map((t) => (
+                          <li>{t}</li>
+                        ))}
+                      </ul>
+                      <p class="soft">{j.stack}</p>
+                    </details>
+                  </div>
+                </article>
               ))
             }
           </div>
-          <div class="lane">
-            <b style="left:0;width:100%;--c:#2f5d50"
-              >B.Sc. Computer Science, Saarland University</b
-            >
-          </div>
-          {
-            [...jobs].reverse().map((j) => (
-              <div class="lane">
-                <b
-                  class:list={{ small: j.to - j.from < 5 }}
-                  style={`left:${(j.from / SPAN) * 100}%;width:${((j.to - j.from) / SPAN) * 100}%;--c:${j.color}`}
-                >
-                  <span>{j.company}</span>
-                </b>
-              </div>
-            ))
-          }
-        </div>
 
-        <div class="jobs">
-          {
-            jobs.map((j) => (
-              <article style={`--c:${j.color}`}>
-                <header>
-                  <h3>{j.company}</h3>
-                  <p>{j.role}</p>
-                  <p class="soft">
-                    {j.kind}
-                    <br />
-                    {j.dates}
-                  </p>
-                </header>
-                <div>
-                  <p class="soft">{j.what}</p>
-                  <p class="lead">{j.lead}</p>
-                  <ul>
-                    {j.points.map((t) => (
-                      <li>{t}</li>
-                    ))}
-                  </ul>
-                  <p class="soft">{j.stack}</p>
-                </div>
-              </article>
-            ))
-          }
+          <article class="fix own">
+            <h3>I also started a company</h3>
+            <div class="act" data-clip={`/work/${startup.clip}.mp4`}>
+              <img
+                src={`/work/${startup.clip}.webp`}
+                alt=""
+                width="720"
+                height="720"
+                loading="lazy"
+              />
+            </div>
+            <h4>{startup.company}</h4>
+            <p class="role">
+              <b>{startup.role}</b>
+              <span>My own startup, {startup.dates}</span>
+            </p>
+            <p class="lead">{startup.result}</p>
+            <p>{startup.what}</p>
+            <details>
+              <summary>
+                What I built<span class="sr"> at {startup.company}</span>
+              </summary>
+              <ul>
+                {startup.points.map((t) => <li>{t}</li>)}
+              </ul>
+              <p>{startup.stack}</p>
+            </details>
+          </article>
         </div>
       </div>
     </section>
@@ -314,6 +325,7 @@ const SPAN = 27;
   </main>
 
   <script>
+    import "../scripts/clips";
     if (document.documentElement.classList.contains("world")) {
       import("../scripts/world")
         .then(({ start }) => start())

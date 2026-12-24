@@ -108,19 +108,20 @@ export const hackathons = [
 ] as const;
 
 /** Months are counted from October 2024, when the degree started. */
+/** Employment only, newest first. `clip` matches a file in public/work. */
 export const jobs = [
   {
     company: "Cyvalent",
     role: "Software & AI Engineer",
     kind: "Working student",
     dates: "Jul 2026 to now",
-    from: 21,
-    to: 27,
+    clip: "cyvalent",
     color: "#1f7d88",
-    what: "AI-assisted cybersecurity governance, risk and compliance",
-    lead: "First employee. Customers now go from nothing to fully onboarded in about 30 minutes.",
+    result:
+      "First employee. Customers now go from nothing to fully onboarded in about 30 minutes.",
+    what: "I built the onboarding from scratch for this cybersecurity compliance platform.",
     points: [
-      "Built the onboarding workflow from scratch, including inventory intake.",
+      "The onboarding workflow includes inventory intake.",
       "Own threat management end to end: incoming threat-feed entries are matched against each customer's assets.",
       "Built citation-backed evidence review for NIS2, DORA and ISO 27001. It reads websites and files, extracts evidence and sends findings to a person.",
       "Work on the in-house agent runtime: recurring schedules and event triggers that start AI tasks.",
@@ -128,33 +129,14 @@ export const jobs = [
     stack: "Next.js, TypeScript, PostgreSQL",
   },
   {
-    company: "MonkeyMind",
-    role: "Co-founder & CTO",
-    kind: "My own startup",
-    dates: "Oct 2025 to Jun 2026",
-    from: 12,
-    to: 21,
-    color: "#8a5636",
-    what: "A social app for making plans and staying close to your friends",
-    lead: "Led development of Monkey AI, the friend in the group chat who actually gets everyone to meet.",
-    points: [
-      "It checked connected calendars to find a time for two people or a whole group, and told friends when they were roughly 2 to 4 km apart.",
-      "Built catch-ups that summarise long group chats and recap what you missed.",
-      "Built calls: talk to Monkey AI about your day and, if you allow it, share an update with close friends.",
-      "Spoke with European providers hosting open-weight models to weigh quality and GDPR against commercial APIs.",
-    ],
-    stack: "Product, AI, partnerships",
-  },
-  {
     company: "PersonalClientCare",
     role: "Full-Stack Engineer",
     kind: "Working student",
     dates: "Sep 2025 to Jun 2026",
-    from: 11,
-    to: 21,
+    clip: "personalclientcare",
     color: "#a63f4e",
-    what: "Workflow and document software for professional legal guardians",
-    lead: "Replaced manual bookkeeping with a workflow that matches photographed receipts to bank transfers.",
+    result: "Photographed receipts find their own bank transfers.",
+    what: "Professional legal guardians used to do this bookkeeping by hand. I built the workflow that replaced it.",
     points: [
       "Handled the awkward cases: transfers that arrive after the receipt, and photos that are barely readable.",
       "Built scheduled and event-triggered AI tasks from scratch, with dynamic tool calls and plain-language setup.",
@@ -168,11 +150,10 @@ export const jobs = [
     role: "Founding Engineer",
     kind: "Working student",
     dates: "Jul to Aug 2025",
-    from: 9,
-    to: 11,
+    clip: "leadlane",
     color: "#e8952f",
-    what: "AI sales intelligence for B2B teams",
-    lead: "My first job, at 19. Looking up a prospect during a live call went from about 5 minutes to 5 to 10 seconds.",
+    result: "About 5 minutes became 5 to 10 seconds.",
+    what: "That is how long it took to look up a prospect during a live sales call. This was my first job.",
     points: [
       "Took the MVP from prototype to working product with the founding team in two months.",
       "Connected prospect research, lead qualification and outbound drafts grounded in that research.",
@@ -181,6 +162,24 @@ export const jobs = [
     stack: "Retrieval, LLMs, React",
   },
 ] as const;
+
+/** Usman's own company. Kept out of `jobs` so it never reads as one. */
+export const startup = {
+  company: "MonkeyMind",
+  role: "Co-founder & CTO",
+  dates: "Oct 2025 to Jun 2026",
+  clip: "monkeymind",
+  result:
+    "Monkey AI is the friend in the group chat who actually gets everyone to meet.",
+  what: "A social app for making plans and staying close to your friends. I led the development of its AI.",
+  points: [
+    "It checked connected calendars to find a time for two people or a whole group, and told friends when they were roughly 2 to 4 km apart.",
+    "Built catch-ups that summarise long group chats and recap what you missed.",
+    "Built calls: talk to Monkey AI about your day and, if you allow it, share an update with close friends.",
+    "Spoke with European providers hosting open-weight models to weigh quality and GDPR against commercial APIs.",
+  ],
+  stack: "Product, AI, partnerships",
+} as const;
 
 /** Shown on the monitor, in this order. `glow` lights the room until the footage takes over. */
 export const projects = [

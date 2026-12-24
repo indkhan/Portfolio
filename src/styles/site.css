@@ -370,59 +370,71 @@ h1 {
   color: #b9d3c8;
 }
 
+/* each job is an object that acts out what changed */
 .work {
-  background: var(--paper);
+  background: #fff9ef;
 }
-.chart {
-  position: relative;
-  padding-top: 38px;
-  margin-bottom: clamp(50px, 8vw, 110px);
+.degree {
+  margin-top: 12px;
+  font-size: 1em !important;
 }
-.years span {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  padding-left: 8px;
-  border-left: 2px solid #dde1ea;
-  font-weight: 620;
-  color: var(--soft);
-}
-.lane {
-  position: relative;
-  height: 50px;
-  margin-top: 8px;
-}
-.lane b {
-  position: absolute;
-  inset-block: 0;
-  display: flex;
-  align-items: center;
-  padding: 3px 14px 0;
-  white-space: nowrap;
-  font-weight: 620;
-  color: #fff;
-  background: var(--c);
-  border-radius: 12px;
-}
-.lane b.small span {
-  position: absolute;
-  left: calc(100% + 12px);
-  color: var(--ink);
-}
-.jobs article {
+.fixes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
-  gap: 20px clamp(30px, 5vw, 90px);
-  padding: clamp(36px, 4.4vw, 64px) 0;
-  border-top: 2px solid var(--ink);
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+.jobs .fix {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 44px);
+  align-items: start;
+  padding: clamp(20px, 2vw, 32px) 0;
+}
+.jobs .fix:first-child {
+  padding-top: 0;
+}
+.jobs .fix + .fix {
+  border-top: 2px solid #e6dccb;
+}
+.act {
+  position: relative;
+  aspect-ratio: 1;
+  -webkit-mask: linear-gradient(90deg, #0000, #000 4% 96%, #0000);
+  mask: linear-gradient(90deg, #0000, #000 4% 96%, #0000);
+}
+.act > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.act video {
+  opacity: 0;
+}
+.act.playing video {
+  opacity: 1;
+}
+.fix h3,
+.fix h4 {
+  position: relative;
+  z-index: 1;
+}
+.fix h3 {
+  font-size: clamp(1.7rem, 1.2rem + 1.1vw, 2.3rem);
 }
 .jobs h3 {
-  font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.6rem);
-  margin-bottom: 14px;
   color: color-mix(in srgb, var(--c), #000 24%);
 }
-.jobs header p:not(.soft) {
-  font-weight: 620;
+.role {
+  margin-top: 10px;
+  line-height: 1.35;
+}
+.role > * {
+  display: block;
+}
+.role b {
+  font-weight: 640;
 }
 .lead {
   font-size: 1.42em;
@@ -430,21 +442,51 @@ h1 {
   line-height: 1.22;
   letter-spacing: -0.01em;
 }
-.jobs .lead {
-  margin: 8px 0 22px;
-  max-width: 26em;
+.fix .lead {
+  margin: 16px 0 10px;
 }
-.jobs ul {
+.fix details {
+  margin-top: 12px;
+}
+.fix summary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 620;
+  cursor: pointer;
+  list-style: none;
+}
+.fix summary::-webkit-details-marker {
+  display: none;
+}
+.fix summary::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(var(--ink) 0 0) 50% / 100% 2.5px no-repeat,
+    linear-gradient(var(--ink) 0 0) 50% / 2.5px 100% no-repeat;
+  transition: rotate 0.2s ease-out;
+}
+.fix summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.fix details[open] summary::after {
+  rotate: 45deg;
+}
+.fix ul {
   display: grid;
   gap: 10px;
-  margin-bottom: 20px;
-  max-width: 42em;
+  margin: 8px 0 14px;
 }
-.jobs li {
+.fix li {
   position: relative;
-  padding-left: 24px;
+  padding-left: 22px;
 }
-.jobs li::before {
+.fix li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -453,6 +495,32 @@ h1 {
   height: 10px;
   border-radius: 3px;
   background: var(--c);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.own {
+  --c: #8a5636;
+  padding: clamp(26px, 2.6vw, 42px);
+  background: #ffe1bc;
+  border-radius: var(--r);
+}
+.own h3 {
+  font-size: clamp(2rem, 1.2rem + 1.7vw, 3rem);
+}
+.own .act {
+  margin: 0 calc(clamp(26px, 2.6vw, 42px) * -0.6);
+}
+.own h4 {
+  font-size: 1.5em;
+  font-weight: 720;
+  font-stretch: var(--wide);
+  line-height: 1;
+  color: #6d4128;
 }
 
 /* the desk */
@@ -471,6 +539,7 @@ h1 {
   color: var(--ink);
   background: #ffc24a;
   border-radius: 16px;
+  max-width: calc(100% - 2 * var(--pad) - 8px);
   rotate: -1.5deg;
   z-index: 1;
   font-size: clamp(2rem, 1.2rem + 2.6vw, 3.6rem);
@@ -698,29 +767,24 @@ html:not(.world) .stop-saarbruecken {
     margin-bottom: 8px;
   }
   .intro,
-  .jobs article,
+  .fixes,
   .more li a,
   .about .wrap {
     grid-template-columns: 1fr;
   }
-  .jobs header {
-    display: grid;
+  .jobs .fix {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .jobs .act {
+    max-width: 340px;
+    margin-bottom: -10px;
   }
   .prints li:nth-child(n) {
     grid-column: 1 / -1;
   }
   .prints li:nth-child(n) img {
     height: 78vw;
-  }
-  .chart {
-    font-size: 0.82rem;
-  }
-  .lane {
-    height: 40px;
-  }
-  .lane b {
-    padding-inline: 9px;
-    border-radius: 9px;
   }
   .project {
     align-items: center;

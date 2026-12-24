@@ -73,3 +73,24 @@ test("the 3D world is complete and small", () => {
     assert.ok(existsSync(new URL(`dist/media/${id}.mp4`, root)));
   assert.ok(bytes < 5e6, `World is ${bytes} bytes`);
 });
+
+test("every work object has a small clip and a still", () => {
+  const clips = [...html.matchAll(/data-clip="\/work\/([a-z]+)\.mp4"/g)].map(
+    (m) => m[1],
+  );
+  assert.equal(clips.length, 4);
+  for (const name of clips) {
+    assert.ok(existsSync(new URL(`dist/work/${name}.webp`, root)));
+    const { size } = statSync(new URL(`dist/work/${name}.mp4`, root));
+    assert.ok(size < 4e5, `${name}.mp4 is ${size} bytes`);
+  }
+});
+
+test("MonkeyMind is never listed among the jobs", () => {
+  const jobs = html.slice(
+    html.indexOf('class="jobs"'),
+    html.indexOf("fix own"),
+  );
+  assert.ok(jobs.includes("Cyvalent"));
+  assert.ok(!jobs.includes("MonkeyMind"));
+});

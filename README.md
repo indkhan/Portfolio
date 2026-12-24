@@ -18,7 +18,7 @@ node scripts/check-links.mjs   # external links, after a build
 
 ## Change the words
 
-Everything on the page lives in `src/data/site.ts`: places, hackathons, jobs, projects, the smaller projects and the toolkit. Project order there is the order on the monitor.
+Everything on the page lives in `src/data/site.ts`: places, hackathons, jobs, the startup, projects, the smaller projects and the toolkit. Project order there is the order on the monitor.
 
 ## Change the 3D
 
@@ -29,6 +29,8 @@ blender -b -P blender/cases.py -- jazan out preview   # quick render to look at
 blender -b -P blender/cases.py -- jazan out bake      # mughalsarai, tripoli, delhi, jazan, saarbruecken, empty, blank
 blender -b -P blender/room.py -- out bake             # the desk
 node scripts/pack-world.mjs out                       # compress into public/world
+blender -b -P blender/fixes.py -- leadlane out        # work objects: cyvalent, personalclientcare, leadlane, monkeymind
+node scripts/pack-work.mjs out                        # clips and stills into public/work, needs ffmpeg
 ```
 
 Nodes named `pop_*` grow out of the case when it opens. Nodes named `anim_*` are moved by `wander()` in `world.ts`. The desk has a second texture holding only the monitor's light, which the site tints with the average colour of whatever is playing.

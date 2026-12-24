@@ -138,7 +138,7 @@ class Group:
         bmesh.ops.triangulate(t, faces=[f for f in t.faces if len(f.verts) > 4])
         self.add(t, col, Matrix.Translation(loc) @ Euler(rot).to_matrix().to_4x4(), emit)
 
-    def tube(self, pts, r, col="#ffffff", seg=8, emit=0, closed=False):
+    def tube(self, pts, r, col="#ffffff", seg=8, emit=0, closed=False, side=None):
         t = bmesh.new()
         pts = [Vector(p) for p in pts]
         rings = []
@@ -147,7 +147,7 @@ class Group:
             a = pts[i - 1] if (i or closed) else p
             b = pts[(i + 1) % n] if (i < n - 1 or closed) else p
             d = (b - a).normalized()
-            up = Vector((0, 0, 1)) if abs(d.z) < 0.95 else Vector((1, 0, 0))
+            up = Vector(side) if side else Vector((0, 0, 1)) if abs(d.z) < 0.95 else Vector((1, 0, 0))
             s = d.cross(up).normalized()
             u = s.cross(d)
             rr = r(i / (n - 1)) if callable(r) else r
